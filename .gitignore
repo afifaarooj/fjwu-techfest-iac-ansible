@@ -1,0 +1,6 @@
+*.pem
+*.key
+.terraform/
+*.tfstate
+*.tfstate.*
+.aws/

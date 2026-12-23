@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FJWU TechFest Cloud Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 60px; }
+    .card { background: #1e293b; padding: 32px; border-radius: 12px; max-width: 600px; margin: auto; }
+    .badge { display: inline-block; background: #22c55e; color: #052e16; padding: 6px 14px; border-radius: 999px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">LIVE ON AWS ALB</span>
+    <h1>FJWU TechFest Website</h1>
+    <p>Served by host: <strong>{{ inventory_hostname }}</strong></p>
+    <p>Server IP: <strong>{{ ansible_default_ipv4.address }}</strong></p>
+  </div>
+</body>
+</html>

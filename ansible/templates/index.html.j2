@@ -13,8 +13,8 @@
   <div class="card">
     <span class="badge">LIVE ON AWS ALB</span>
     <h1>FJWU TechFest Website</h1>
-    <p>Served by host: <strong>{{ inventory_hostname }}</strong></p>
-    <p>Server IP: <strong>{{ ansible_default_ipv4.address }}</strong></p>
+    <p>Served by host: <strong>{{ ansible_facts['hostname'] }}</strong> ({{ inventory_hostname }})</p>
+    <p>Server IP: <strong>{{ ansible_facts['default_ipv4']['address'] }}</strong></p>
   </div>
 </body>
 </html>

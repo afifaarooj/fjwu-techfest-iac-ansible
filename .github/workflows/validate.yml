@@ -1,0 +1,19 @@
+name: Validate IaC
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform validate
+        working-directory: terraform
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - name: Ansible syntax check
+        working-directory: ansible
+        run: |
+          pip install ansible-core
+          ansible-playbook -i inventory.ini deploy.yml --syntax-check

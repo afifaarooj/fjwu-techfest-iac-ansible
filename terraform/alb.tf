@@ -4,10 +4,7 @@ resource "aws_lb" "app" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
   subnets            = aws_subnet.public[*].id
-
-  tags = {
-    Name = "${var.project_name}-alb"
-  }
+  tags               = { Name = "${var.project_name}-alb" }
 }
 
 resource "aws_lb_target_group" "web" {
@@ -40,12 +37,4 @@ resource "aws_lb_listener" "http" {
     type             = "forward"
     target_group_arn = aws_lb_target_group.web.arn
   }
-}
-
-output "alb_dns_name" {
-  value = aws_lb.app.dns_name
-}
-
-output "web_public_ips" {
-  value = aws_instance.web[*].public_ip
 }

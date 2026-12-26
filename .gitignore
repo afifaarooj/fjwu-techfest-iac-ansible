@@ -1,6 +1,9 @@
-*.pem
-*.key
 .terraform/
 *.tfstate
 *.tfstate.*
-.aws/
+crash.log
+*.tfvars
+*.pem
+*.key
+id_rsa*
+id_ed25519*

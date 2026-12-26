@@ -8,6 +8,10 @@
         update_cache: true
         cache_valid_time: 3600
 
+    - name: Upgrade installed packages
+      apt:
+        upgrade: safe
+
     - name: Install Nginx
       apt:
         name: nginx
